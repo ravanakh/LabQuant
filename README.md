@@ -5,10 +5,10 @@
 Quantitative stock simulation, risk analysis, and portfolio optimization explained in plain English.
 
 
->### Try it here: **[Launch LabQuant](https://labquant.streamlit.app)**
+**[Launch LabQuant](https://labquant.streamlit.app)** · [Screenshots](#a-look-inside) · [Methodology](#methodology-overview)
 
 <p align="center">
-  <img src="showcase-assets/dashboard.jpg" alt="LabQuant dashboard" width="900">
+  <img src="showcase-assets/dashboard.jpg" alt="Stock Analysis showing simulated gains, losses and a range of ending values from synthetic data" width="900">
 </p>
 
 **LabQuant** is an interactive quantitative finance research dashboard that turns historical stock prices into possible future scenarios. It brings simulation, downside-risk analysis and portfolio diversification together with explanations designed for people without a quantitative-finance background.
@@ -36,6 +36,11 @@ LabQuant uses real historical prices for stock analysis. A synthetic sample mode
 
 ## Recent additions
 
+- **Check past ranges** in Compare models. Each model uses 252 earlier price changes to estimate the next 21. Compare how often returns finished below, inside or above each range. Download the periods as a CSV.
+- **Compare a watchlist** of up to five tickers with SPY, QQQ or a selected ticker on matching dates. A stock can beat a falling benchmark and still lose value.
+- **Save your research** with an optional Google sign-in. Explicitly save portfolio configurations, watchlists and stock summaries, or use a guest backup file.
+
+
 - **A simpler starting point:** guided questions help new users explore stock ideas; direct research tools remain available when needed.
 - **Portfolio Builder for 2–12 assets:** compare equal-weight and minimum-volatility allocations, with results organized into Allocation, Risk checks, Scenarios and Reports.
 - **Historical backtesting and stress testing:** examine allocation rules through time, including trading costs, or explore explicit shocks and historical windows.
@@ -47,13 +52,31 @@ These additions support research, not automated trading or guaranteed-return rec
 
 ## A look inside
 
-The screenshots below show the local Streamlit interface. Financial charts use **synthetic sample data**, not live stock forecasts. The Home preview reflects the recent design updates; the other screenshots show earlier analytical views.
+These screens use synthetic prices for demonstration. The labels identify the stock or ETF being explored.
 
-![Beginner-friendly LabQuant Home with a single guided starting action](showcase-assets/home.png)
+![Home with guided discovery, ticker search and saved work](showcase-assets/home.png)
 
-![LabQuant simulation dashboard](showcase-assets/dashboard.jpg)
+### Portfolio Builder
 
-![Portfolio analysis and efficient frontier](showcase-assets/portfolio.jpg)
+Compare how much money goes into each holding with how much estimated risk it contributes.
+
+![Portfolio weights and estimated risk contributions for six assets and cash](showcase-assets/portfolio.jpg)
+
+<details>
+<summary><strong>Compare a watchlist against a benchmark</strong></summary>
+
+![Four example stocks and SPY, starting on the same date](showcase-assets/watchlist.jpg)
+
+</details>
+
+<details>
+<summary><strong>Check simulated ranges against later returns</strong></summary>
+
+The diamonds show the observed returns in the demo series. Each bar spans the middle 90% of simulations. This check needs at least 505 daily prices and covers roughly one trading month per period. It cannot establish which model will work best in the future.
+
+![Historical range coverage and observed outcomes across non-overlapping periods](showcase-assets/ranges.jpg)
+
+</details>
 
 ## Features
 
@@ -80,6 +103,8 @@ The **private GitHub repository** contains the Python application, quantitative 
 | Interactive charts | Plotly |
 | Optional historical data | yfinance / Yahoo Finance |
 | Reference market chart | TradingView widget |
+| Optional accounts | Supabase Auth and PostgreSQL |
+| Reports | PDF, CSV and JSON |
 | Quality checks | pytest, Streamlit AppTest |
 | Hosting | Streamlit Community Cloud |
 | Source hosting | Separate private GitHub repository |
@@ -118,13 +143,15 @@ All models are conditional on their inputs and assumptions. Agreement between mo
 - [x] Down-market diversification checks and reference-exposure uncertainty
 - [x] Guided discovery and beginner-focused navigation
 - [ ] Broaden out-of-sample validation and model-uncertainty analysis
-- [ ] Fit and validate volatility-model parameters
+- [x] Compare fitted GARCH and GJR-GARCH risk estimates on later observations
+- [x] Check model ranges and export the results
+- [x] Optional account saving and watchlist comparisons
 - [ ] Expand currency and corporate-action handling
 - [ ] Improve accessible chart summaries and data-quality diagnostics
 
 ## Data and privacy
 
-Synthetic sample data is explicitly labeled. CSVs are processed in app-server session memory and are not deliberately saved to disk or shared through a global cache. Do not upload confidential portfolio/account information. Reports include the input prices, so users should share them only when permitted.
+Cloud saving is optional and manual. Raw prices, uploaded files and simulation paths stay out of account storage. Synthetic sample data is explicitly labeled. CSVs are processed in app-server session memory and are not deliberately saved to disk or shared through a global cache. Do not upload confidential portfolio/account information. Reports include the input prices, so users should share them only when permitted.
 
 The optional Yahoo connector is unofficial and may be unavailable or rate-limited on shared hosting. The yfinance documentation notes personal-use data restrictions; no public redistribution license is implied. Sample and user-provided CSV analysis remain available independently. TradingView is an independent reference chart and does not feed the simulation calculations.
 
